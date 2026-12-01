@@ -16,9 +16,9 @@ local quickstart that the run actually wrote to.
 
 ### SHOT run-cli
 - target: dashboard
-- url: file:///home/orion/.worktrees/codex/notary-demo-video/demo/cards/run-cli.html
+- url: demo/cards/run-cli.html
 - narration: One command. Notary reads the asset's live descriptions from DataHub, probes the warehouse with bounded read only sequel, and adjudicates every extracted claim with evidence. Here is the real run. Amount, contradicted. The measured median is twelve thousand seven hundred ninety five, and every value is an integer. Cents, not dollars. Currency checks out, confirmed. Then it writes everything back through the DataHub M C P server.
-- action: goto url="file:///home/orion/.worktrees/codex/notary-demo-video/demo/cards/run-cli.html"
+- action: goto url="demo/cards/run-cli.html"
 - action: wait ms=2000
 - action: highlight selector=".bad"
 

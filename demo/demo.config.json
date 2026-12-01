@@ -1,7 +1,7 @@
 {
-  "script": "/home/orion/.worktrees/codex/notary-demo-video/demo/DEMO_SCRIPT.md",
+  "script": "demo/DEMO_SCRIPT.md",
   "dashboardBaseUrl": "https://notary-replay.vercel.app",
-  "out": "/home/orion/.worktrees/codex/notary-demo-video/demo/out",
+  "out": "demo/out",
   "resolution": {
     "width": 1920,
     "height": 1080
