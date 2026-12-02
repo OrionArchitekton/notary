@@ -1,10 +1,13 @@
 # Demo assets
 
-These files are the recording provenance of the submitted demo video, not a
-portable render target: `demo.config.json` and the `file://` card URL in
-`DEMO_SCRIPT.md` deliberately pin the absolute workstation paths the video
-was rendered from, matching the estate's other hackathon demo configs. To
-re-render elsewhere, update those two paths to your checkout.
+These files record the original video script and assets with local
+workstation paths removed. `demo.config.json` uses repo-relative paths
+(`demo/DEMO_SCRIPT.md` and `demo/out`) plus `dashboardBaseUrl` pointing at the
+replay site. In `DEMO_SCRIPT.md`, the `SHOT run-cli` card URL uses the explicit
+`file:///path/to/notary/demo/cards/run-cli.html` placeholder so it is not
+resolved against `dashboardBaseUrl` (which does not serve `demo/cards/`). To
+re-render locally, replace `/path/to/notary` with your clone path and ensure the
+local DataHub quickstart is running at `http://localhost:9002`.
 
 - `DEMO_SCRIPT.md`: shots, narration, and browser actions (the narration
   lines are the spoken claims; they went through the adversarial overclaim
