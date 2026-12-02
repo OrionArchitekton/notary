@@ -2,9 +2,9 @@
 
 All artifacts shown are real: the replay site serves frozen captured outputs
 (disclosed on-page), the terminal card shows the stdout lines of the recorded
-demo run verbatim (raw transcript committed at
-demo/captures/run-cli-2026-07-18.txt), and the DataHub shots drive a live
-local quickstart that the run actually wrote to.
+demo run verbatim (recorded stdout and server log transcript with workstation
+path prefixes sanitized at `demo/captures/run-cli-2026-07-18.txt`), and the
+DataHub shots drive a live local quickstart that the run actually wrote to.
 
 ### SHOT hook
 - target: dashboard
@@ -16,9 +16,9 @@ local quickstart that the run actually wrote to.
 
 ### SHOT run-cli
 - target: dashboard
-- url: demo/cards/run-cli.html
+- url: file:///path/to/notary/demo/cards/run-cli.html
 - narration: One command. Notary reads the asset's live descriptions from DataHub, probes the warehouse with bounded read only sequel, and adjudicates every extracted claim with evidence. Here is the real run. Amount, contradicted. The measured median is twelve thousand seven hundred ninety five, and every value is an integer. Cents, not dollars. Currency checks out, confirmed. Then it writes everything back through the DataHub M C P server.
-- action: goto url="demo/cards/run-cli.html"
+- action: goto url="file:///path/to/notary/demo/cards/run-cli.html"
 - action: wait ms=2000
 - action: highlight selector=".bad"
 
