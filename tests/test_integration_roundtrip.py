@@ -7,12 +7,14 @@ the asset back shows the trust ledger, the evidence dossier link, and the
 provenance-labeled corrected column description. This is the "contribute back
 to the graph" loop working end to end, not a claim about it.
 
-Marked integration: skipped when no quickstart answers on localhost:8080.
+Marked integration: skipped unless NOTARY_LIVE_GMS names a server that
+identifies itself as a DataHub quickstart (locked by test_live_guard.py).
 """
 import asyncio
 import json
-import urllib.error
+import os
 import urllib.request
+from http.client import HTTPException
 
 import duckdb
 import pytest
@@ -31,24 +33,43 @@ from notary.probe import plan_probe, run_probe
 from notary.adjudicate import adjudicate
 from notary.types import Verdict
 
-GMS = "http://localhost:8080"
+LIVE_GMS_ENV = "NOTARY_LIVE_GMS"
+GMS = os.environ.get(LIVE_GMS_ENV, "").rstrip("/")
 PAYMENTS_URN = (
     "urn:li:dataset:(urn:li:dataPlatform:duckdb,fiction_retail.fct_payments,PROD)"
 )
 
 
-def _gms_alive() -> bool:
+def _is_datahub_quickstart() -> bool:
+    """These tests write, so the server must first identify itself in its own
+    /config. A healthy answer is not proof: any program can listen here. The
+    quickstart reports serverType "quickstart"; other installs default to
+    "prod"."""
     try:
-        with urllib.request.urlopen(f"{GMS}/health", timeout=3) as r:
-            return r.status == 200
-    except (urllib.error.URLError, OSError):
+        with urllib.request.urlopen(f"{GMS}/config", timeout=5) as r:
+            config = json.load(r)
+        return (
+            config["noCode"] == "true"
+            and "acryldata/datahub" in config["versions"]
+            and config["datahub"]["serverType"] == "quickstart"
+        )
+    except (OSError, HTTPException, ValueError, KeyError, TypeError):
         return False
 
 
 pytestmark = pytest.mark.integration
 
-if not _gms_alive():
-    pytest.skip("no local DataHub quickstart on :8080", allow_module_level=True)
+if not GMS:
+    pytest.skip(
+        f"set {LIVE_GMS_ENV}=http://localhost:8080 to run these tests against a "
+        "local DataHub quickstart",
+        allow_module_level=True,
+    )
+if not _is_datahub_quickstart():
+    pytest.skip(
+        f"{GMS}/config does not identify a DataHub quickstart, nothing written",
+        allow_module_level=True,
+    )
 
 
 def _reset_editable_description(urn: str, field: str, text: str) -> None:

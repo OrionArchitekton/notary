@@ -4,8 +4,8 @@ Public CI runs the deterministic suite only: it does not start a DataHub
 quickstart, so the live integration round-trips SKIP there. They are validated
 separately against a local quickstart, and this file records that run.
 
-Regenerate by running `pytest -q` with a DataHub quickstart on
-http://localhost:8080, then updating the values below from the run.
+Regenerate by running `NOTARY_LIVE_GMS=http://localhost:8080 pytest -q` with a
+DataHub quickstart on that address, then updating the values below from the run.
 
 | field | value |
 |---|---|
@@ -22,7 +22,7 @@ http://localhost:8080, then updating the values below from the run.
 
 Without a quickstart the live module skips at import, so the same commit reports
 `159 passed, 1 skipped`: one skipped MODULE, not 10 skipped tests. That is the
-number public CI prints.
+number public CI printed for it.
 
 Known limitation, disclosed rather than hidden: these live tests share one
 DataHub quickstart and one demo asset, and `test_rollback_removes_all_notary_state`
