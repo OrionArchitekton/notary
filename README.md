@@ -68,7 +68,10 @@ NOT start a DataHub quickstart, so the 10 live integration round-trips SKIP
 there; they are validated separately against a local quickstart and the result
 is recorded in [docs/live-test-receipt.md](docs/live-test-receipt.md). A green
 badge therefore means "deterministic suite and eval table reproduce", not "the
-live round-trips ran".
+live round-trips ran". To run them, start a quickstart and name it, as in
+`NOTARY_LIVE_GMS=http://localhost:8080 .venv/bin/python -m pytest -q`: they
+write to that server, so without the variable, or if the server does not
+identify itself as a DataHub quickstart, they skip.
 
 ## Honest evaluation
 
